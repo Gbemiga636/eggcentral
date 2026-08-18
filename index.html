@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Egg Central | Fresh Farm Eggs in Lekki, Lagos</title>
-  <meta name="description" content="Farm-fresh eggs for homes and food businesses in Lekki Phase 1, Lagos. Wholesale crates from ₦4,500. Delivery available. Order on WhatsApp.">
+  <meta name="description" content="Farm-fresh eggs for homes and food businesses in Lekki Phase 1, Lagos. Homes from 1 crate. Wholesale from 10 crates. Order on WhatsApp.">
   <meta name="theme-color" content="#24382E">
   <meta name="author" content="Egg Central">
   <link rel="canonical" href="https://ymza.systeme.io/egg-central-new">
@@ -123,7 +123,17 @@
             <span class="type-caret" aria-hidden="true"></span>
           </span>
         </h1>
-        <p class="lede">Supplied directly from trusted farms to homes, bakeries, restaurants and food businesses around Lekki.</p>
+        <p class="lede">For homes and for wholesale. Order from 1 crate as an individual, or from 10 crates for wholesale.</p>
+        <div class="hero-split" aria-label="Who can order">
+          <a class="hero-split-card" href="#order-form" data-order-type="Home">
+            <span>Homes</span>
+            <strong>From 1 crate</strong>
+          </a>
+          <a class="hero-split-card" href="#order-form" data-order-type="Business">
+            <span>Wholesale</span>
+            <strong>From 10 crates</strong>
+          </a>
+        </div>
         <div class="hero-actions">
           <a class="btn btn-wa btn-lg" href="#order-form">
             <i class="fa-brands fa-whatsapp"></i>
@@ -144,7 +154,7 @@
       <div class="container trust-row">
         <div class="trust-item"><span class="trust-ico"><i class="fa-solid fa-egg"></i></span> Farm fresh</div>
         <div class="trust-item"><span class="trust-ico"><i class="fa-solid fa-truck-fast"></i></span> Delivery available</div>
-        <div class="trust-item"><span class="trust-ico"><i class="fa-solid fa-boxes-stacked"></i></span> Bulk orders</div>
+        <div class="trust-item"><span class="trust-ico"><i class="fa-solid fa-boxes-stacked"></i></span> From 1 crate</div>
         <div class="trust-item"><span class="trust-ico"><i class="fa-solid fa-location-dot"></i></span> Lekki Phase 1</div>
         <div class="trust-item"><span class="trust-ico"><i class="fa-brands fa-whatsapp"></i></span> Easy WhatsApp ordering</div>
       </div>
@@ -160,7 +170,8 @@
             <li><i class="fa-solid fa-leaf"></i> Supplied directly from trusted farms</li>
             <li><i class="fa-solid fa-clock"></i> Delivered within 24–48 hours of laying</li>
             <li><i class="fa-solid fa-truck-fast"></i> Delivery service available</li>
-            <li><i class="fa-solid fa-boxes-stacked"></i> Minimum wholesale order: 10 crates</li>
+            <li><i class="fa-solid fa-house"></i> Homes: from 1 crate</li>
+            <li><i class="fa-solid fa-boxes-stacked"></i> Wholesale: from 10 crates</li>
           </ul>
           <div class="order-wa-chip">
             <i class="fa-brands fa-whatsapp"></i>
@@ -179,10 +190,18 @@
           </div>
 
           <fieldset class="type-toggle">
-            <legend class="sr-only">Customer type</legend>
-            <div class="segmented" role="tablist" aria-label="Customer type">
-              <button type="button" class="is-active" role="tab" aria-selected="true" data-type="Home" id="type-home"><i class="fa-solid fa-house"></i> Home</button>
-              <button type="button" role="tab" aria-selected="false" data-type="Business" id="type-biz"><i class="fa-solid fa-briefcase"></i> Business</button>
+            <legend class="sr-only">Who is this order for?</legend>
+            <div class="order-type" role="tablist" aria-label="Who is this order for?">
+              <button type="button" class="is-active" role="tab" aria-selected="true" data-type="Home" id="type-home">
+                <i class="fa-solid fa-house"></i>
+                <span class="order-type-kicker">For homes</span>
+                <strong>From 1 crate</strong>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-type="Business" id="type-biz">
+                <i class="fa-solid fa-briefcase"></i>
+                <span class="order-type-kicker">For wholesale</span>
+                <strong>From 10 crates</strong>
+              </button>
             </div>
           </fieldset>
           <input type="hidden" name="customerType" id="customerType" value="Home">
@@ -215,6 +234,7 @@
               <div class="field">
                 <label for="eggSize">Egg size</label>
                 <div class="size-pills" role="group" aria-label="Egg size">
+                  <button type="button" data-size-value="Jumbo" data-retail-only="true"><i class="fa-solid fa-egg"></i> Jumbo</button>
                   <button type="button" data-size-value="Large"><i class="fa-solid fa-egg"></i> Large</button>
                   <button type="button" data-size-value="Medium"><i class="fa-solid fa-egg"></i> Medium</button>
                   <button type="button" data-size-value="Small"><i class="fa-solid fa-egg"></i> Small</button>
@@ -226,9 +246,9 @@
                 <label for="crates">Number of crates</label>
                 <div class="field-wrap">
                   <i class="fa-solid fa-boxes-stacked"></i>
-                  <input id="crates" name="crates" type="number" inputmode="numeric" min="10" step="1" placeholder="10 or more" required>
+                  <input id="crates" name="crates" type="number" inputmode="numeric" min="1" step="1" placeholder="1 or more" required>
                 </div>
-                <p class="field-hint">Wholesale orders start from 10 crates.</p>
+                <p class="field-hint" id="crates-hint">Homes can order from 1 crate. Switch to wholesale for 10 crates or more.</p>
                 <p class="field-error" data-error-for="crates"></p>
               </div>
               <div class="field">
@@ -332,7 +352,7 @@
         <div class="why-copy" data-aos="fade-left">
           <p class="eyebrow">Why Egg Central</p>
           <h2>Eggs you can count on, without the market run.</h2>
-          <p class="section-lead">We keep it simple: fresh eggs from trusted farms, clear wholesale prices, and an order that starts on WhatsApp.</p>
+          <p class="section-lead">We keep it simple: fresh eggs from trusted farms, clear prices for homes and wholesale, and an order that starts on WhatsApp.</p>
           <ol class="why-list">
             <li data-aos="fade-up" data-aos-delay="0">
               <span class="why-ico"><i class="fa-solid fa-leaf"></i></span>
@@ -351,8 +371,8 @@
             <li data-aos="fade-up" data-aos-delay="160">
               <span class="why-ico"><i class="fa-solid fa-tags"></i></span>
               <div>
-                <h3>Fair wholesale prices</h3>
-                <p>Transparent crate prices. No guesswork. Minimum wholesale order: 10 crates.</p>
+                <h3>Clear prices for homes and wholesale</h3>
+                <p>Homes can order from 1 crate. Wholesale starts from 10 crates. No guesswork.</p>
               </div>
             </li>
             <li data-aos="fade-up" data-aos-delay="240">
@@ -390,35 +410,34 @@
     <section class="section prices" id="prices">
       <div class="container">
         <div class="section-head" data-aos="fade-up">
-          <p class="eyebrow">Wholesale prices</p>
-          <h2>Fresh eggs. Straightforward prices.</h2>
-          <p class="section-lead">Need bulk supply? We’ve got you. Minimum wholesale order: <strong>10 crates</strong>.</p>
+          <p class="eyebrow">Prices</p>
+          <h2>For homes and for wholesale.</h2>
+          <p class="section-lead">Individuals can order from <strong>1 crate</strong>. Wholesale starts from <strong>10 crates</strong>.</p>
         </div>
 
-        <div class="price-grid" role="list">
-          <article class="price-card" data-size="Large" role="listitem" data-aos="fade-up" data-aos-delay="0">
-            <div class="egg-mark egg-lg" aria-hidden="true"><i class="fa-solid fa-egg"></i></div>
-            <p class="price-size">Large</p>
-            <p class="price-weight">64g</p>
-            <p class="price-amount">₦5,650 <span>/ crate</span></p>
-            <button class="btn btn-ghost price-select" type="button" data-select-size="Large">Choose this size</button>
-            <a class="btn btn-wa price-order" href="#order-form" data-select-size="Large"><i class="fa-brands fa-whatsapp"></i> Order this size</a>
+        <div class="audience-grid">
+          <article class="audience-card is-retail" data-aos="fade-up" data-aos-delay="0">
+            <p class="audience-badge"><i class="fa-solid fa-house"></i> For homes</p>
+            <h3>From 1 crate</h3>
+            <p>Retail prices per crate. Order one crate or more.</p>
+            <ul>
+              <li><span>Jumbo (84g)</span> <strong>₦7,500</strong></li>
+              <li><span>Large (64g)</span> <strong>₦6,250</strong></li>
+              <li><span>Medium (54g)</span> <strong>₦5,200</strong></li>
+              <li><span>Small (46g)</span> <strong>₦4,700</strong></li>
+            </ul>
+            <a class="btn btn-wa" href="#order-form" data-order-type="Home">Order from 1 crate</a>
           </article>
-          <article class="price-card" data-size="Medium" role="listitem" data-aos="fade-up" data-aos-delay="100">
-            <div class="egg-mark egg-md" aria-hidden="true"><i class="fa-solid fa-egg"></i></div>
-            <p class="price-size">Medium</p>
-            <p class="price-weight">54g</p>
-            <p class="price-amount">₦4,900 <span>/ crate</span></p>
-            <button class="btn btn-ghost price-select" type="button" data-select-size="Medium">Choose this size</button>
-            <a class="btn btn-wa price-order" href="#order-form" data-select-size="Medium"><i class="fa-brands fa-whatsapp"></i> Order this size</a>
-          </article>
-          <article class="price-card" data-size="Small" role="listitem" data-aos="fade-up" data-aos-delay="200">
-            <div class="egg-mark egg-sm" aria-hidden="true"><i class="fa-solid fa-egg"></i></div>
-            <p class="price-size">Small</p>
-            <p class="price-weight">46g</p>
-            <p class="price-amount">₦4,200 <span>/ crate</span></p>
-            <button class="btn btn-ghost price-select" type="button" data-select-size="Small">Choose this size</button>
-            <a class="btn btn-wa price-order" href="#order-form" data-select-size="Small"><i class="fa-brands fa-whatsapp"></i> Order this size</a>
+          <article class="audience-card is-wholesale" data-aos="fade-up" data-aos-delay="120">
+            <p class="audience-badge"><i class="fa-solid fa-boxes-stacked"></i> For wholesale</p>
+            <h3>From 10 crates</h3>
+            <p>Wholesale prices per crate. Minimum 10 crates.</p>
+            <ul>
+              <li><span>Large (64g)</span> <strong>₦5,650</strong></li>
+              <li><span>Medium (54g)</span> <strong>₦4,900</strong></li>
+              <li><span>Small (46g)</span> <strong>₦4,200</strong></li>
+            </ul>
+            <a class="btn btn-ghost" href="#order-form" data-order-type="Business">Order from 10 crates</a>
           </article>
         </div>
         <div class="price-list" data-aos="fade-up">
@@ -427,11 +446,12 @@
           </div>
 
           <div class="price-block">
-            <p class="price-block-head"><strong>Reseller Prices Per Crate</strong> (25 crates minimum. Resellers will be approved by the MD)</p>
+            <p class="price-block-head"><strong>Retail Prices Per Crate</strong> (from 1 crate)</p>
             <ul>
-              <li>Large (64g) — ₦5300</li>
-              <li>Medium (54g) — ₦4700</li>
-              <li>Small (46g) — ₦4000</li>
+              <li>Jumbo (84g) — ₦7500</li>
+              <li>Large (64g) — ₦6250</li>
+              <li>Medium (54g) — ₦5200</li>
+              <li>Small (46g) — ₦4700</li>
             </ul>
           </div>
 
@@ -445,12 +465,11 @@
           </div>
 
           <div class="price-block">
-            <p class="price-block-head"><strong>Retail Prices Per Crate</strong></p>
+            <p class="price-block-head"><strong>Reseller Prices Per Crate</strong> (25 crates minimum. Resellers will be approved by the MD)</p>
             <ul>
-              <li>Jumbo (84g) — ₦7500</li>
-              <li>Large (64g) — ₦6250</li>
-              <li>Medium (54g) — ₦5200</li>
-              <li>Small (46g) — ₦4700</li>
+              <li>Large (64g) — ₦5300</li>
+              <li>Medium (54g) — ₦4700</li>
+              <li>Small (46g) — ₦4000</li>
             </ul>
           </div>
 
@@ -498,7 +517,7 @@
             <span class="step-ico"><i class="fa-solid fa-egg"></i></span>
             <span class="step-num">01</span>
             <h3>Choose your eggs</h3>
-            <p>Pick Large, Medium or Small. Wholesale orders start from 10 crates.</p>
+            <p>Pick your size. Homes start from 1 crate. Wholesale starts from 10 crates.</p>
           </li>
           <li data-aos="fade-up" data-aos-delay="120">
             <span class="step-ico"><i class="fa-solid fa-map-location-dot"></i></span>
@@ -589,7 +608,7 @@
           </details>
           <details data-aos="fade-up" data-aos-delay="50">
             <summary><i class="fa-solid fa-boxes-stacked"></i> What is the minimum order?</summary>
-            <p>The minimum wholesale order is 10 crates.</p>
+            <p>Homes and individuals can order from 1 crate. Wholesale orders start from 10 crates. Reseller orders start from 25 crates and must be approved by the MD.</p>
           </details>
           <details data-aos="fade-up" data-aos-delay="100">
             <summary><i class="fa-solid fa-truck-fast"></i> Do you deliver?</summary>
@@ -652,7 +671,7 @@
           <a class="footer-mini" href="#order-form">
             <i class="fa-brands fa-whatsapp"></i> 0913 171 7170
           </a>
-          <p>Minimum wholesale order: 10 crates</p>
+          <p>Homes from 1 crate · Wholesale from 10 crates</p>
         </div>
         <div data-aos="fade-up" data-aos-delay="240">
           <p class="footer-label">Explore</p>

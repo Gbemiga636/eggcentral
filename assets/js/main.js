@@ -39,9 +39,9 @@
     if (!typeEl) return;
 
     var phrases = [
-      "Delivered straight to you.",
-      "For Lekki homes and kitchens.",
-      "Easy wholesale ordering."
+      "From 1 crate for homes.",
+      "From 10 crates for wholesale.",
+      "Delivered straight to you."
     ];
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -185,8 +185,9 @@
     });
   }
 
+  // WhatsApp order CTAs now scroll to the form first.
   document.querySelectorAll("[data-wa='general']").forEach(function (el) {
-    el.setAttribute("href", waUrl(GENERAL_MSG));
+    el.setAttribute("href", "#order-form");
   });
 
   document.querySelectorAll("[data-wa='delivery']").forEach(function (el) {
@@ -245,19 +246,51 @@
     });
   });
 
+  // Size buttons/links should pre-select size and bring user to the form.
   document.querySelectorAll("[data-wa='size']").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var size = el.getAttribute("data-size");
-      setEggSize(size, false);
-      openWhatsApp(sizeMessage(size));
+      var size = el.getAttribute("data-size") || el.getAttribute("data-select-size");
+      setEggSize(size, true);
     });
   });
 
   var typeInput = document.getElementById("customerType");
   var bizFields = document.getElementById("biz-fields");
-  var typeBtns = document.querySelectorAll(".segmented [data-type]");
+  var typeBtns = document.querySelectorAll(".order-type [data-type]");
+  var cratesInput = document.getElementById("crates");
+  var cratesHint = document.getElementById("crates-hint");
+  var jumboPill = document.querySelector('[data-size-value="Jumbo"]');
+
+  function crateMinimum(type) {
+    return type === "Business" ? 10 : 1;
+  }
+
+  function applyCrateRules(type) {
+    var min = crateMinimum(type);
+    if (cratesInput) {
+      cratesInput.min = String(min);
+      cratesInput.placeholder = min === 10 ? "10 or more" : "1 or more";
+      var current = Number(cratesInput.value);
+      if (cratesInput.value && Number.isFinite(current) && current < min) {
+        cratesInput.value = String(min);
+      }
+    }
+    if (cratesHint) {
+      cratesHint.textContent =
+        type === "Business"
+          ? "Wholesale orders start from 10 crates."
+          : "Homes can order from 1 crate. Switch to wholesale for 10 crates or more.";
+    }
+    if (jumboPill) {
+      jumboPill.classList.toggle("is-hidden", type === "Business");
+    }
+    if (type === "Business" && sizeInput && sizeInput.value === "Jumbo") {
+      setEggSize("Large", false);
+    }
+    formEl && formEl.classList.toggle("is-wholesale", type === "Business");
+  }
 
   function setCustomerType(type) {
     if (typeInput) typeInput.value = type;
@@ -267,11 +300,19 @@
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
     if (bizFields) bizFields.classList.toggle("is-hidden", type !== "Business");
+    applyCrateRules(type);
+    clearError("crates");
   }
 
   typeBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setCustomerType(btn.getAttribute("data-type"));
+    });
+  });
+
+  document.querySelectorAll("[data-order-type]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      setCustomerType(el.getAttribute("data-order-type"));
     });
   });
 
@@ -371,9 +412,18 @@
     if (!cratesRaw || !Number.isFinite(crates) || crates <= 0 || !Number.isInteger(crates)) {
       showError("crates", "Enter a valid number of crates.");
       ok = false;
-    } else if (crates < 10) {
-      showError("crates", "Wholesale orders start from 10 crates.");
-      ok = false;
+    } else {
+      var type = (document.getElementById("customerType") && document.getElementById("customerType").value) || "Home";
+      var min = crateMinimum(type);
+      if (crates < min) {
+        showError(
+          "crates",
+          type === "Business"
+            ? "Wholesale orders start from 10 crates."
+            : "Homes can order from 1 crate."
+        );
+        ok = false;
+      }
     }
 
     return ok;
@@ -390,7 +440,7 @@
       "I’d like to place an order.\n\n" +
       line("Name", data.name) +
       line("WhatsApp", data.phone) +
-      line("Customer Type", data.type) +
+      line("Customer Type", data.type === "Business" ? "Wholesale" : "Home / Retail") +
       line("Area", data.area) +
       line("Estate", data.estate) +
       line("Street", data.street) +
